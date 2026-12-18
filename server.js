@@ -28,7 +28,7 @@ app.get("/api/test", (req, res) => {
 const PORT = process.env.PORT || 8080;
 
 mongoose
-    .connect(process.env.MONGODB_URI)
+    .connect(process.env.MONGO_URI)
     .then(() => {
         console.log("MongoDB connected successfully");
 
