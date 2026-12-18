@@ -5,11 +5,6 @@ const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 
-const authRoutes = require("./routes/authRoutes");
-
-const app = express();
-
-// Middleware
 app.use(cors({
     origin: [
         "https://student-timetable-generator.vercel.app",
@@ -18,6 +13,13 @@ app.use(cors({
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"]
 }));
+
+const authRoutes = require("./routes/authRoutes");
+
+const app = express();
+
+// Middleware
+
 app.use(express.json());
 
 // API routes
